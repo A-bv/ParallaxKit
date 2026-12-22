@@ -18,6 +18,12 @@ In Xcode, **File ▸ Add Package Dependencies…** and paste:
 https://github.com/A-bv/ParallaxKit
 ```
 
+Or in `Package.swift`:
+
+```swift
+.package(url: "https://github.com/A-bv/ParallaxKit", from: "2.0.0")
+```
+
 ## Use
 
 ```swift
