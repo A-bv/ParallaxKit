@@ -32,6 +32,15 @@ extension View {
     }
 }
 
+/// SwiftUI describes its views to VoiceOver only while an accessibility tool is running, and iOS has no
+/// public way to say one is, so tests turn on the switch that UI tests use.
+private func setAccessibilityAutomation(_ isOn: Bool) {
+    typealias Setter = @convention(c) (Int32) -> Void
+    guard let library = dlopen("/usr/lib/libAccessibility.dylib", RTLD_NOW),
+          let symbol = dlsym(library, "_AXSSetAutomationEnabled") else { return }
+    unsafeBitCast(symbol, to: Setter.self)(isOn ? 1 : 0)
+}
+
 /// Lays a view out in a window, so a test can read real positions and move the scroll view.
 @MainActor
 final class HostedView {
@@ -58,6 +67,22 @@ final class HostedView {
     func swipe(by distance: CGFloat) {
         scrollView(in: host.view)?.contentOffset.x += distance
         settle()
+    }
+
+    /// What VoiceOver can read, in order.
+    func accessibilityElements() -> [NSObject] {
+        setAccessibilityAutomation(true)
+        defer { setAccessibilityAutomation(false) }
+        settle()
+        return accessibilityElements(in: host.view)
+    }
+
+    private func accessibilityElements(in object: NSObject) -> [NSObject] {
+        if object.isAccessibilityElement {
+            return [object]
+        }
+        let children = object.accessibilityElements as? [NSObject] ?? (object as? UIView)?.subviews ?? []
+        return children.flatMap { accessibilityElements(in: $0) }
     }
 
     private func settle() {

@@ -31,6 +31,7 @@ public struct StretchyHeaderTitle: View {
         VStack(alignment: .leading, spacing: style.spacing) {
             Text(title)
                 .font(style.titleFont)
+                .accessibilityAddTraits(.isHeader)
             if !subtitle.isEmpty {
                 Text(subtitle)
                     .font(style.subtitleFont)

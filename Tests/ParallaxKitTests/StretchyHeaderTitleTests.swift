@@ -94,4 +94,19 @@ final class StretchyHeaderTitleTests: XCTestCase {
 
         XCTAssertEqual(recorder.frame(of: "raised").height - recorder.frame(of: "default").height, 70, accuracy: 0.5)
     }
+
+    // MARK: VoiceOver
+
+    func testOnlyTheTitleIsAHeading() throws {
+        let hosted = HostedView(
+            StretchyHeaderTitle(title: "Explore the Alps", subtitle: "Summits and lakes", scrollOffset: 0)
+        )
+
+        let elements = hosted.accessibilityElements()
+        let title = try XCTUnwrap(elements.first { $0.accessibilityLabel == "Explore the Alps" })
+        let subtitle = try XCTUnwrap(elements.first { $0.accessibilityLabel == "Summits and lakes" })
+
+        XCTAssertTrue(title.accessibilityTraits.contains(.header))
+        XCTAssertFalse(subtitle.accessibilityTraits.contains(.header))
+    }
 }
