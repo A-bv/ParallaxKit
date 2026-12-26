@@ -9,6 +9,7 @@ let package = Package(
         .library(name: "ParallaxKit", targets: ["ParallaxKit"])
     ],
     targets: [
-        .target(name: "ParallaxKit")
+        .target(name: "ParallaxKit"),
+        .testTarget(name: "ParallaxKitTests", dependencies: ["ParallaxKit"])
     ]
 )

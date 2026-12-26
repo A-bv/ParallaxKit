@@ -30,7 +30,7 @@ public struct StretchyHeaderTitle: View {
         .padding(.leading, 20)
     }
 
-    private var opacity: Double {
+    var opacity: Double {
         max(0, min(1, 1 - abs(scrollOffset) / fadeOutDistance))
     }
 }

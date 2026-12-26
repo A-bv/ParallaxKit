@@ -31,11 +31,11 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
         }
     }
 
-    private func stretchedHeight(_ height: CGFloat, scrollOffset: CGFloat) -> CGFloat {
+    func stretchedHeight(_ height: CGFloat, scrollOffset: CGFloat) -> CGFloat {
         height + max(0, scrollOffset)
     }
 
-    private func verticalOffset(for scrollOffset: CGFloat) -> CGFloat {
+    func verticalOffset(for scrollOffset: CGFloat) -> CGFloat {
         if scrollOffset < 0 {
             return -scrollOffset * parallaxIntensity
         }

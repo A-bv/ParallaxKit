@@ -6,11 +6,11 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
     @ViewBuilder let background: () -> Background
     @ViewBuilder let overlay: () -> Overlay
 
-    private var cardWidth: CGFloat {
+    var cardWidth: CGFloat {
         containerSize.width - style.cardWidthInset
     }
 
-    private var cardHeight: CGFloat {
+    var cardHeight: CGFloat {
         containerSize.height - style.shadowSpace
     }
 
@@ -18,7 +18,7 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
         GeometryReader { geometry in
             background()
                 .frame(width: cardWidth + 2 * style.parallaxDistance, height: cardHeight)
-                .offset(x: parallaxShift(for: geometry))
+                .offset(x: parallaxShift(minX: geometry.frame(in: .scrollView(axis: .horizontal)).minX))
                 .frame(width: cardWidth, height: cardHeight)
                 .overlay {
                     overlay()
@@ -32,8 +32,8 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
         }
     }
 
-    private func parallaxShift(for geometry: GeometryProxy) -> CGFloat {
-        let distanceFromRest = geometry.frame(in: .scrollView(axis: .horizontal)).minX - style.horizontalPadding
+    func parallaxShift(minX: CGFloat) -> CGFloat {
+        let distanceFromRest = minX - style.horizontalPadding
         let progress = distanceFromRest / (cardWidth + style.cardSpacing)
         return -min(max(progress, -1), 1) * style.parallaxDistance
     }
