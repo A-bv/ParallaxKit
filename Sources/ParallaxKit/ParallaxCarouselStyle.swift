@@ -46,4 +46,14 @@ public struct ParallaxCarouselStyle {
         self.shadow = shadow
         self.shadowSpace = shadowSpace
     }
+
+    /// With Reduce Motion, the pictures stay still in their cards and every card keeps its full size.
+    func adapted(reducesMotion: Bool) -> ParallaxCarouselStyle {
+        guard reducesMotion else { return self }
+
+        var style = self
+        style.parallaxDistance = 0
+        style.unfocusedCardScale = 1
+        return style
+    }
 }

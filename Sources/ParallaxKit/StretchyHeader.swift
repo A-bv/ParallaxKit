@@ -6,6 +6,8 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
     private let background: Background
     private let overlay: (CGFloat) -> Overlay
 
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+
     public init(
         parallaxIntensity: CGFloat = 0.5,
         pinsToTop: Bool = true,
@@ -24,7 +26,7 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
 
             background
                 .frame(width: geometry.size.width, height: stretchedHeight(geometry.size.height, scrollOffset: scrollOffset))
-                .offset(y: verticalOffset(for: scrollOffset))
+                .offset(y: verticalOffset(for: scrollOffset, reducesMotion: reducesMotion))
                 .overlay(alignment: .bottomLeading) {
                     overlay(scrollOffset)
                         .offset(y: overlayOffset(for: scrollOffset))
@@ -36,9 +38,11 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
         height + max(0, scrollOffset)
     }
 
-    func verticalOffset(for scrollOffset: CGFloat) -> CGFloat {
+    /// With Reduce Motion, the picture scrolls with the page. It still stretches when pulled down:
+    /// that follows the finger, and without it a gap would open above the picture.
+    func verticalOffset(for scrollOffset: CGFloat, reducesMotion: Bool = false) -> CGFloat {
         if scrollOffset < 0 {
-            return -scrollOffset * parallaxIntensity
+            return reducesMotion ? 0 : -scrollOffset * parallaxIntensity
         }
         return pinsToTop ? -scrollOffset : 0
     }

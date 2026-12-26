@@ -4,7 +4,7 @@ import XCTest
 
 @MainActor
 final class StretchyHeaderLayoutTests: XCTestCase {
-    private func hostedHeader(recorder: FrameRecorder) -> HostedView {
+    private func hostedHeader(recorder: FrameRecorder, reducesMotion: Bool = false) -> HostedView {
         HostedView(
             ScrollView {
                 StretchyHeader {
@@ -17,6 +17,7 @@ final class StretchyHeaderLayoutTests: XCTestCase {
                 Color.clear.frame(height: 1000)
             }
             .ignoresSafeArea(edges: .top)
+            .reduceMotion(reducesMotion)
         )
     }
 
@@ -37,5 +38,35 @@ final class StretchyHeaderLayoutTests: XCTestCase {
         XCTAssertEqual(recorder.frame(of: "picture").minY, 0, accuracy: 0.5)
         XCTAssertEqual(recorder.frame(of: "picture").height, 480, accuracy: 0.5)
         XCTAssertEqual(recorder.frame(of: "overlay").maxY, recorder.frame(of: "picture").maxY, accuracy: 0.5)
+    }
+
+    // MARK: Reduce Motion
+
+    func testPictureMovesSlowerThanThePageWithoutReduceMotion() {
+        let recorder = FrameRecorder()
+        let hosted = hostedHeader(recorder: recorder)
+
+        hosted.scrollUp(by: 120)
+
+        XCTAssertEqual(recorder.frame(of: "picture").minY, -60, accuracy: 0.5)
+    }
+
+    func testPictureMovesWithThePageWithReduceMotion() {
+        let recorder = FrameRecorder()
+        let hosted = hostedHeader(recorder: recorder, reducesMotion: true)
+
+        hosted.scrollUp(by: 120)
+
+        XCTAssertEqual(recorder.frame(of: "picture").minY, -120, accuracy: 0.5)
+    }
+
+    func testPictureStillStretchesWithReduceMotion() {
+        let recorder = FrameRecorder()
+        let hosted = hostedHeader(recorder: recorder, reducesMotion: true)
+
+        hosted.pullDown(by: 80)
+
+        XCTAssertEqual(recorder.frame(of: "picture").minY, 0, accuracy: 0.5)
+        XCTAssertEqual(recorder.frame(of: "picture").height, 480, accuracy: 0.5)
     }
 }

@@ -25,6 +25,13 @@ extension View {
     }
 }
 
+extension View {
+    /// The public Reduce Motion value is read-only, so tests set the one behind it.
+    func reduceMotion(_ isOn: Bool) -> some View {
+        environment(\._accessibilityReduceMotion, isOn)
+    }
+}
+
 /// Lays a view out in a window, so a test can read real positions and move the scroll view.
 @MainActor
 final class HostedView {
@@ -40,6 +47,16 @@ final class HostedView {
 
     func pullDown(by distance: CGFloat) {
         scrollView(in: host.view)?.contentOffset.y -= distance
+        settle()
+    }
+
+    func scrollUp(by distance: CGFloat) {
+        scrollView(in: host.view)?.contentOffset.y += distance
+        settle()
+    }
+
+    func swipe(by distance: CGFloat) {
+        scrollView(in: host.view)?.contentOffset.x += distance
         settle()
     }
 

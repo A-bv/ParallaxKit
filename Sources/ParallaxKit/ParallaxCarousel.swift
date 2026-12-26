@@ -6,6 +6,8 @@ public struct ParallaxCarousel<Item: Identifiable, Background: View, Overlay: Vi
     private let background: (Item) -> Background
     private let overlay: (Item) -> Overlay
 
+    @Environment(\.accessibilityReduceMotion) private var reducesMotion
+
     public init(
         _ items: [Item],
         style: ParallaxCarouselStyle = ParallaxCarouselStyle(),
@@ -23,7 +25,7 @@ public struct ParallaxCarousel<Item: Identifiable, Background: View, Overlay: Vi
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: style.cardSpacing) {
                     ForEach(items) { item in
-                        ParallaxCard(containerSize: geometry.size, style: style) {
+                        ParallaxCard(containerSize: geometry.size, style: style.adapted(reducesMotion: reducesMotion)) {
                             background(item)
                         } overlay: {
                             overlay(item)

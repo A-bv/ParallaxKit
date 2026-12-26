@@ -65,4 +65,14 @@ final class StretchyHeaderTests: XCTestCase {
     func testScrollingUpIgnoresPinning() {
         XCTAssertEqual(header(pinsToTop: false).verticalOffset(for: -120), 60)
     }
+
+    // MARK: Reduce Motion
+
+    func testReduceMotionScrollsTheHeaderWithThePage() {
+        XCTAssertEqual(header(parallaxIntensity: 0.5).verticalOffset(for: -120, reducesMotion: true), 0)
+    }
+
+    func testReduceMotionKeepsAPinnedHeaderAtTheTopWhenPulledDown() {
+        XCTAssertEqual(header(pinsToTop: true).verticalOffset(for: 80, reducesMotion: true), -80)
+    }
 }

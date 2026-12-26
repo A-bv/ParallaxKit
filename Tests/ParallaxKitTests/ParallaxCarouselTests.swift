@@ -102,4 +102,21 @@ final class ParallaxCarouselTests: XCTestCase {
         XCTAssertEqual(style.shadow.x, 0)
         XCTAssertEqual(style.shadow.y, 1)
     }
+
+    // MARK: Reduce Motion
+
+    func testReduceMotionStopsTheImageShiftAndTheCardScale() {
+        let style = ParallaxCarouselStyle(cornerRadius: 24).adapted(reducesMotion: true)
+
+        XCTAssertEqual(card(style: style).parallaxShift(minX: 30 + step()), 0)
+        XCTAssertEqual(style.unfocusedCardScale, 1)
+        XCTAssertEqual(style.cornerRadius, 24)
+    }
+
+    func testStyleIsUnchangedWithoutReduceMotion() {
+        let style = ParallaxCarouselStyle(parallaxDistance: 40, unfocusedCardScale: 0.8).adapted(reducesMotion: false)
+
+        XCTAssertEqual(style.parallaxDistance, 40)
+        XCTAssertEqual(style.unfocusedCardScale, 0.8)
+    }
 }
