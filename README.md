@@ -73,11 +73,10 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 
 ## Accessibility
 
-Not reviewed against WCAG 2.1 AA.
+**Grade: 0/3.** Not reviewed against WCAG 2.1 AA.
 
-- **Reduce Motion:** not followed yet.
-- **Title contrast:** the title is white with no shade behind it, so its contrast depends on your picture.
-- **Your content:** describing the pictures for VoiceOver is up to your app.
+- **To fix:** the effect ignores Reduce Motion.
+- **Up to your app:** describing the pictures for VoiceOver, and choosing ones that keep the white title readable.
 
 ## Architecture
 
