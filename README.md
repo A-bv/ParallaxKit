@@ -73,10 +73,11 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 
 ## Accessibility
 
-**Grade: 0/3.** Not reviewed against WCAG 2.1 AA.
+**Grade: 1/3.** Some checks done, no full WCAG 2.1 AA review.
 
-- **To fix:** the effect ignores Reduce Motion.
+- **Works:** the effects follow Reduce Motion, and VoiceOver treats the header's title as a heading.
 - **Up to your app:** describing the pictures for VoiceOver, and choosing ones that keep the white title readable.
+- **Not checked:** VoiceOver on a phone, keyboard use, and whether the title fits in the header at the largest text sizes.
 
 ## Architecture
 
@@ -106,7 +107,7 @@ Design choices:
 xcodebuild test -scheme ParallaxKit -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-The tests cover the formulas behind the header stretch, the title fade, the card size and the image shift, and where the overlay, the carousel and the title sit on screen.
+The tests cover the formulas behind the header stretch, the title fade, the card size and the image shift, where the overlay, the carousel and the title sit on screen, the effect of Reduce Motion, and the title being a heading for VoiceOver.
 
 ## License
 
