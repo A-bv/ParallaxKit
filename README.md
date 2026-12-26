@@ -79,6 +79,28 @@ Not reviewed against WCAG 2.1 AA.
 - **Title contrast:** the title is white with no shade behind it, so its contrast depends on your picture.
 - **Your content:** describing the pictures for VoiceOver is up to your app.
 
+## Architecture
+
+The code has two parts, and each works without the other:
+
+- **Header** stretches its picture when the user pulls down, and by default moves it slower than the page when the user scrolls up.
+  - e.g. `StretchyHeader`, which `StretchyHeaderScrollView` combines with a rounded card.
+- **Carousel** shows cards side by side, and shifts each card's picture as the user swipes.
+  - e.g. `ParallaxCarousel` builds one `ParallaxCard` per item.
+
+Design choices:
+
+- **No stored state:** each effect is computed from the scroll position, so there is no value to keep in step with the scroll.
+  - e.g. a `GeometryReader` reads the position in the scroll view.
+- **Stretch:** the picture grows by the distance pulled and, by default, moves up by as much, so it fills the gap above the page.
+- **Parallax:** as the page scrolls up, the picture is pushed back down by a share of that distance, half by default.
+- **Overlay:** the header gives its scroll position to the view drawn over the picture, so that view can react to the scroll.
+  - e.g. `StretchyHeaderTitle` fades out.
+- **Content card:** in `StretchyHeaderScrollView`, a spacer with a negative length pulls the rounded card up over the header.
+- **Snapping:** `scrollTargetBehavior(.viewAligned)` stops the carousel on a card.
+- **Picture shift:** each picture is wider than its card, on both sides, by the largest shift, so it fills the card at every position.
+- **Scale:** by default, `scrollTransition` shrinks the cards entering or leaving the visible area.
+
 ## Tests
 
 ```sh
