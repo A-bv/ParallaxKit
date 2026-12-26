@@ -100,6 +100,7 @@ Design choices:
 - **Snapping:** `scrollTargetBehavior(.viewAligned)` stops the carousel on a card.
 - **Picture shift:** each picture is wider than its card, on both sides, by the largest shift, so it fills the card at every position.
 - **Scale:** by default, `scrollTransition` shrinks the cards entering or leaving the visible area.
+- **Reduce Motion:** with this system setting on, the parallax, the picture shift and the scale are off. The stretch stays, because it only follows the user's pull.
 
 ## Tests
 
