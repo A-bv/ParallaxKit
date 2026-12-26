@@ -4,33 +4,44 @@ public struct StretchyHeaderTitle: View {
     private let title: String
     private let subtitle: String
     private let scrollOffset: CGFloat
-    private let fadeOutDistance: CGFloat
+    private let style: StretchyHeaderTitleStyle
 
-    public init(title: String, subtitle: String = "", scrollOffset: CGFloat, fadeOutDistance: CGFloat = 100) {
+    public init(
+        title: String,
+        subtitle: String = "",
+        scrollOffset: CGFloat,
+        style: StretchyHeaderTitleStyle = StretchyHeaderTitleStyle()
+    ) {
         self.title = title
         self.subtitle = subtitle
         self.scrollOffset = scrollOffset
-        self.fadeOutDistance = fadeOutDistance
+        self.style = style
+    }
+
+    public init(title: String, subtitle: String = "", scrollOffset: CGFloat, fadeOutDistance: CGFloat) {
+        self.init(
+            title: title,
+            subtitle: subtitle,
+            scrollOffset: scrollOffset,
+            style: StretchyHeaderTitleStyle(fadeOutDistance: fadeOutDistance)
+        )
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: style.spacing) {
             Text(title)
-                .font(.title)
-                .fontWeight(.bold)
+                .font(style.titleFont)
             if !subtitle.isEmpty {
                 Text(subtitle)
-                    .font(.subheadline)
+                    .font(style.subtitleFont)
             }
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(style.color)
         .opacity(opacity)
-        .padding()
-        .padding(.bottom, 60)
-        .padding(.leading, 20)
+        .padding(style.padding)
     }
 
     var opacity: Double {
-        max(0, min(1, 1 - abs(scrollOffset) / fadeOutDistance))
+        max(0, min(1, 1 - abs(scrollOffset) / style.fadeOutDistance))
     }
 }

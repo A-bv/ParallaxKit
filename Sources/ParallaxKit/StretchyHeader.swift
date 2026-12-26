@@ -65,12 +65,13 @@ public extension StretchyHeader where Overlay == StretchyHeaderTitle {
     init(
         title: String,
         subtitle: String = "",
+        titleStyle: StretchyHeaderTitleStyle = StretchyHeaderTitleStyle(),
         parallaxIntensity: CGFloat = 0.5,
         pinsToTop: Bool = true,
         @ViewBuilder background: () -> Background
     ) {
         self.init(parallaxIntensity: parallaxIntensity, pinsToTop: pinsToTop, background: background) { scrollOffset in
-            StretchyHeaderTitle(title: title, subtitle: subtitle, scrollOffset: scrollOffset)
+            StretchyHeaderTitle(title: title, subtitle: subtitle, scrollOffset: scrollOffset, style: titleStyle)
         }
     }
 }

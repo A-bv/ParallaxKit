@@ -111,6 +111,7 @@ public extension StretchyHeaderScrollView where HeaderOverlay == StretchyHeaderT
     init(
         title: String,
         subtitle: String = "",
+        titleStyle: StretchyHeaderTitleStyle = StretchyHeaderTitleStyle(),
         headerHeight: CGFloat = 400,
         overlap: CGFloat = 50,
         cornerRadius: CGFloat = 34,
@@ -136,7 +137,7 @@ public extension StretchyHeaderScrollView where HeaderOverlay == StretchyHeaderT
             showsIndicators: showsIndicators,
             background: background,
             headerOverlay: { scrollOffset in
-                StretchyHeaderTitle(title: title, subtitle: subtitle, scrollOffset: scrollOffset)
+                StretchyHeaderTitle(title: title, subtitle: subtitle, scrollOffset: scrollOffset, style: titleStyle)
             },
             content: content,
             footer: footer
@@ -148,6 +149,7 @@ public extension StretchyHeaderScrollView where HeaderOverlay == StretchyHeaderT
     init(
         title: String,
         subtitle: String = "",
+        titleStyle: StretchyHeaderTitleStyle = StretchyHeaderTitleStyle(),
         headerHeight: CGFloat = 400,
         overlap: CGFloat = 50,
         cornerRadius: CGFloat = 34,
@@ -163,6 +165,7 @@ public extension StretchyHeaderScrollView where HeaderOverlay == StretchyHeaderT
         self.init(
             title: title,
             subtitle: subtitle,
+            titleStyle: titleStyle,
             headerHeight: headerHeight,
             overlap: overlap,
             cornerRadius: cornerRadius,
