@@ -6,8 +6,11 @@ import XCTest
 final class ParallaxCarouselTests: XCTestCase {
     private let containerSize = CGSize(width: 390, height: 260)
 
-    private func card(style: ParallaxCarouselStyle = ParallaxCarouselStyle()) -> ParallaxCard<Color, EmptyView> {
-        ParallaxCard(containerSize: containerSize, style: style) {
+    private func card(
+        in containerSize: CGSize? = nil,
+        style: ParallaxCarouselStyle = ParallaxCarouselStyle()
+    ) -> ParallaxCard<Color, EmptyView> {
+        ParallaxCard(containerSize: containerSize ?? self.containerSize, style: style) {
             Color.clear
         } overlay: {
             EmptyView()
@@ -27,6 +30,13 @@ final class ParallaxCarouselTests: XCTestCase {
 
     func testCardLeavesRoomForItsShadowBelow() {
         XCTAssertEqual(card().cardHeight, 230)
+    }
+
+    func testCardSizeIsNeverNegativeInATooSmallCarousel() {
+        let tiny = card(in: CGSize(width: 10, height: 10))
+
+        XCTAssertEqual(tiny.cardWidth, 0)
+        XCTAssertEqual(tiny.cardHeight, 0)
     }
 
     // MARK: Image shift
@@ -50,6 +60,12 @@ final class ParallaxCarouselTests: XCTestCase {
     func testImageShiftStopsAtTheParallaxDistance() {
         XCTAssertEqual(card().parallaxShift(minX: 30 + 3 * step()), -100)
         XCTAssertEqual(card().parallaxShift(minX: 30 - 3 * step()), 100)
+    }
+
+    func testImageDoesNotShiftWhenCardsHaveNoWidth() {
+        let style = ParallaxCarouselStyle(cardSpacing: 0)
+
+        XCTAssertEqual(card(in: CGSize(width: 10, height: 10), style: style).parallaxShift(minX: 200), 0)
     }
 
     func testImageShiftFollowsACustomStyle() {

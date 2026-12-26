@@ -7,11 +7,11 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
     @ViewBuilder let overlay: () -> Overlay
 
     var cardWidth: CGFloat {
-        containerSize.width - style.cardWidthInset
+        max(0, containerSize.width - style.cardWidthInset)
     }
 
     var cardHeight: CGFloat {
-        containerSize.height - style.shadowSpace
+        max(0, containerSize.height - style.shadowSpace)
     }
 
     var body: some View {
@@ -33,8 +33,11 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
     }
 
     func parallaxShift(minX: CGFloat) -> CGFloat {
+        let cardStep = cardWidth + style.cardSpacing
+        guard cardStep > 0 else { return 0 }
+
         let distanceFromRest = minX - style.horizontalPadding
-        let progress = distanceFromRest / (cardWidth + style.cardSpacing)
+        let progress = distanceFromRest / cardStep
         return -min(max(progress, -1), 1) * style.parallaxDistance
     }
 }

@@ -36,6 +36,7 @@ public struct ParallaxCarousel<Item: Identifiable, Background: View, Overlay: Vi
             .scrollTargetBehavior(.viewAligned)
             .scrollIndicators(.hidden)
         }
+        .frame(idealHeight: ParallaxCarouselStyle.defaultCarouselHeight)
     }
 }
 

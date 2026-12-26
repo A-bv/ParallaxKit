@@ -15,6 +15,9 @@ public struct ParallaxCarouselStyle {
         }
     }
 
+    /// The height a carousel takes where nothing gives it one, such as inside a vertical scroll view.
+    static let defaultCarouselHeight: CGFloat = 260
+
     public var cardSpacing: CGFloat
     public var horizontalPadding: CGFloat
     public var cardWidthInset: CGFloat
