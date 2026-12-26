@@ -31,6 +31,14 @@ final class StretchyHeaderTests: XCTestCase {
         XCTAssertEqual(header(pinsToTop: false).verticalOffset(for: 80), 0)
     }
 
+    func testPullingDownKeepsTheOverlayOnAPinnedPicture() {
+        XCTAssertEqual(header(pinsToTop: true).overlayOffset(for: 80), -80)
+    }
+
+    func testPullingDownLeavesTheOverlayOfAnUnpinnedHeaderInPlace() {
+        XCTAssertEqual(header(pinsToTop: false).overlayOffset(for: 80), 0)
+    }
+
     // MARK: Scrolling up
 
     func testScrollingUpDoesNotStretchTheHeader() {
@@ -47,6 +55,11 @@ final class StretchyHeaderTests: XCTestCase {
 
     func testFullIntensityHoldsTheHeaderInPlace() {
         XCTAssertEqual(header(parallaxIntensity: 1).verticalOffset(for: -120), 120)
+    }
+
+    func testScrollingUpLeavesTheOverlayWithThePage() {
+        XCTAssertEqual(header().overlayOffset(for: 0), 0)
+        XCTAssertEqual(header().overlayOffset(for: -120), 0)
     }
 
     func testScrollingUpIgnoresPinning() {

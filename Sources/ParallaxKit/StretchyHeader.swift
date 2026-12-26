@@ -27,6 +27,7 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
                 .offset(y: verticalOffset(for: scrollOffset))
                 .overlay(alignment: .bottomLeading) {
                     overlay(scrollOffset)
+                        .offset(y: overlayOffset(for: scrollOffset))
                 }
         }
     }
@@ -40,6 +41,11 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
             return -scrollOffset * parallaxIntensity
         }
         return pinsToTop ? -scrollOffset : 0
+    }
+
+    /// Keeps the overlay on a pinned picture, whose frame grows downward before it is moved back up.
+    func overlayOffset(for scrollOffset: CGFloat) -> CGFloat {
+        scrollOffset > 0 && pinsToTop ? -scrollOffset : 0
     }
 }
 
