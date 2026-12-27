@@ -40,6 +40,44 @@ final class StretchyHeaderLayoutTests: XCTestCase {
         XCTAssertEqual(recorder.frame(of: "overlay").maxY, recorder.frame(of: "picture").maxY, accuracy: 0.5)
     }
 
+    // MARK: Long titles
+
+    private func headerHeight(title: String, textSize: DynamicTypeSize) -> CGFloat {
+        let recorder = FrameRecorder()
+        _ = HostedView(
+            StretchyHeaderScrollView(title: title, subtitle: title) {
+                Color.blue.recordFrame("picture", in: recorder)
+            } content: {
+                Text("Content")
+            }
+            .dynamicTypeSize(textSize)
+        )
+        return recorder.frame(of: "picture").height
+    }
+
+    private func titleHeight(title: String, textSize: DynamicTypeSize) -> CGFloat {
+        let recorder = FrameRecorder()
+        _ = HostedView(
+            StretchyHeaderTitle(title: title, subtitle: title, scrollOffset: 0)
+                .fixedSize(horizontal: false, vertical: true)
+                .recordFrame("title", in: recorder)
+                .dynamicTypeSize(textSize)
+        )
+        return recorder.frame(of: "title").height
+    }
+
+    func testHeaderKeepsItsHeightWhenTheTitleFits() {
+        XCTAssertEqual(headerHeight(title: "Explore the Alps", textSize: .large), 400, accuracy: 0.5)
+    }
+
+    func testHeaderGrowsForALongTitleAtTheLargestTextSize() {
+        let title = "Explore the Alps from the summits to the lakes"
+        let neededHeight = titleHeight(title: title, textSize: .accessibility5)
+
+        XCTAssertGreaterThan(neededHeight, 400)
+        XCTAssertGreaterThanOrEqual(headerHeight(title: title, textSize: .accessibility5), neededHeight)
+    }
+
     // MARK: Reduce Motion
 
     func testPictureMovesSlowerThanThePageWithoutReduceMotion() {

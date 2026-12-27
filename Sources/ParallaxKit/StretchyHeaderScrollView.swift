@@ -15,6 +15,9 @@ public struct StretchyHeaderScrollView<Background: View, HeaderOverlay: View, Co
     private let content: Content
     private let footer: Footer
 
+    /// The built-in title, when there is one. The header grows to fit it instead of cutting it.
+    private var builtInTitle: StretchyHeaderTitle?
+
     public init(
         headerHeight: CGFloat = StretchyHeaderDefaults.headerHeight,
         overlap: CGFloat = StretchyHeaderDefaults.overlap,
@@ -46,13 +49,36 @@ public struct StretchyHeaderScrollView<Background: View, HeaderOverlay: View, Co
     }
 
     public var body: some View {
-        ScrollView(.vertical, showsIndicators: showsIndicators) {
-            StretchyHeader(parallaxIntensity: parallaxIntensity, pinsToTop: pinsToTop) {
-                background
-            } overlay: { scrollOffset in
-                headerOverlay(scrollOffset)
+        if let builtInTitle {
+            GeometryReader { geometry in
+                scrollView {
+                    // An invisible copy of the title gives the header its height, below the status bar.
+                    builtInTitle
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, geometry.safeAreaInsets.top)
+                        .frame(maxWidth: .infinity, minHeight: headerHeight, alignment: .bottomLeading)
+                        .hidden()
+                        .overlay { header }
+                }
             }
-            .frame(height: headerHeight)
+        } else {
+            scrollView {
+                header.frame(height: headerHeight)
+            }
+        }
+    }
+
+    private var header: some View {
+        StretchyHeader(parallaxIntensity: parallaxIntensity, pinsToTop: pinsToTop) {
+            background
+        } overlay: { scrollOffset in
+            headerOverlay(scrollOffset)
+        }
+    }
+
+    private func scrollView(@ViewBuilder header: () -> some View) -> some View {
+        ScrollView(.vertical, showsIndicators: showsIndicators) {
+            header()
 
             Spacer(minLength: -overlap)
 
@@ -142,6 +168,7 @@ public extension StretchyHeaderScrollView where HeaderOverlay == StretchyHeaderT
             content: content,
             footer: footer
         )
+        builtInTitle = StretchyHeaderTitle(title: title, subtitle: subtitle, scrollOffset: 0, style: titleStyle)
     }
 }
 
