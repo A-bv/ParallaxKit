@@ -73,10 +73,10 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 
 ## Accessibility
 
-**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, three still open.
+**Grade: 2/3.** Every WCAG 2.1 AA criterion reviewed on December 27, 2026, two still open.
 
 - **Works:** Reduce Motion, and moving through the carousel with a keyboard when each card has a button.
-- **To fix:** a keyboard skips the cards without a button, and a long header title is cut at the largest text size. VoiceOver may read all the card names first, then all the details.
+- **To fix:** a keyboard skips the cards without a button, and a long header title is cut at the largest text size. In version 2.1.1, VoiceOver may read all the card names first, then all the details; the next version fixes it.
 - **Up to your app:** describing the pictures for VoiceOver, and choosing ones that keep the white title readable.
 
 ## Architecture
