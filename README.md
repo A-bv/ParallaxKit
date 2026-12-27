@@ -34,6 +34,16 @@ StretchyHeaderScrollView(title: "Explore the Alps") {
 }
 ```
 
+To put text on the cards, add an `overlay`:
+
+```swift
+ParallaxCarousel(trips) { trip in
+    Image(trip.photo).resizable().scaledToFill()
+} overlay: { trip in
+    Text(trip.name).font(.headline).foregroundStyle(.white)
+}
+```
+
 - **`StretchyHeaderScrollView`:** a header picture that stretches when you pull down, and a rounded card of content that slides over it.
 - **`StretchyHeader`:** the header alone, for your own `ScrollView`.
 - **`ParallaxCarousel`:** cards that snap into place, each with an image that shifts as you swipe.
