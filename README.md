@@ -12,8 +12,6 @@
   <img src=".github/demo.gif" alt="A stretchy header, a card sliding over it, and a parallax carousel" width="240">
 </p>
 
-Three SwiftUI views with no dependencies.
-
 ## Install
 
 In Xcode, **File ▸ Add Package Dependencies…** and paste:
@@ -67,9 +65,8 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 
 ## Behavior
 
-- **Your own `ScrollView`:** `StretchyHeader` starts below the status bar unless the scroll view ignores the top safe area. `StretchyHeaderScrollView` does this itself.
-  - e.g. `.ignoresSafeArea(edges: .top)`.
-- **Title:** it fades out over the first 100 points of scroll, a distance the title style can change.
+- **Your own `ScrollView`:** add `.ignoresSafeArea(edges: .top)` to it, or `StretchyHeader` starts below the status bar.
+- **Reduce Motion:** when this iPhone setting is on, only the stretch stays, since it follows the user's finger.
 
 ## Accessibility
 
@@ -81,24 +78,10 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 
 The code has two parts, and each works without the other:
 
-- **Header** stretches its picture when the user pulls down, and by default moves it slower than the page when the user scrolls up.
-  - e.g. `StretchyHeader`, which `StretchyHeaderScrollView` combines with a rounded card.
-- **Carousel** shows cards side by side, and shifts each card's picture as the user swipes.
-  - e.g. `ParallaxCarousel` builds one `ParallaxCard` per item.
+- **Header:** stretches its picture when the user pulls down, and moves it slower than the page when the user scrolls up.
+- **Carousel:** shifts the picture inside each card as the user swipes.
 
-Design choices:
-
-- **No stored state:** each effect is computed from the scroll position, so there is no value to keep in step with the scroll.
-  - e.g. a `GeometryReader` reads the position in the scroll view.
-- **Stretch:** the picture grows by the distance pulled and, by default, moves up by as much, so it fills the gap above the page.
-- **Parallax:** as the page scrolls up, the picture is pushed back down by a share of that distance, half by default.
-- **Overlay:** the header gives its scroll position to the view drawn over the picture, so that view can react to the scroll.
-  - e.g. `StretchyHeaderTitle` fades out.
-- **Content card:** in `StretchyHeaderScrollView`, a spacer with a negative length pulls the rounded card up over the header.
-- **Snapping:** `scrollTargetBehavior(.viewAligned)` stops the carousel on a card.
-- **Picture shift:** each picture is wider than its card, on both sides, by the largest shift, so it fills the card at every position.
-- **Scale:** by default, `scrollTransition` shrinks the cards entering or leaving the visible area.
-- **Reduce Motion:** with this system setting on, the parallax, the picture shift and the scale are off. The stretch stays, because it only follows the user's pull.
+Every effect is worked out from the scroll position, so your app has no state to keep.
 
 ## Tests
 
@@ -106,7 +89,7 @@ Design choices:
 xcodebuild test -scheme ParallaxKit -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
-The tests cover the formulas behind the header stretch, the title fade, the card size and the image shift, where the overlay, the carousel and the title sit on screen, the effect of Reduce Motion, and the title being a heading for VoiceOver.
+The tests cover the size and position of each effect, Reduce Motion, and the title as a heading for VoiceOver.
 
 ## License
 
