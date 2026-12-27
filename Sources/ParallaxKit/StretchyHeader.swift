@@ -9,8 +9,8 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reducesMotion
 
     public init(
-        parallaxIntensity: CGFloat = 0.5,
-        pinsToTop: Bool = true,
+        parallaxIntensity: CGFloat = StretchyHeaderDefaults.parallaxIntensity,
+        pinsToTop: Bool = StretchyHeaderDefaults.pinsToTop,
         @ViewBuilder background: () -> Background,
         @ViewBuilder overlay: @escaping (_ scrollOffset: CGFloat) -> Overlay
     ) {
@@ -55,8 +55,8 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
 
 public extension StretchyHeader where Overlay == EmptyView {
     init(
-        parallaxIntensity: CGFloat = 0.5,
-        pinsToTop: Bool = true,
+        parallaxIntensity: CGFloat = StretchyHeaderDefaults.parallaxIntensity,
+        pinsToTop: Bool = StretchyHeaderDefaults.pinsToTop,
         @ViewBuilder background: () -> Background
     ) {
         self.init(parallaxIntensity: parallaxIntensity, pinsToTop: pinsToTop, background: background) { _ in
@@ -70,8 +70,8 @@ public extension StretchyHeader where Overlay == StretchyHeaderTitle {
         title: String,
         subtitle: String = "",
         titleStyle: StretchyHeaderTitleStyle = StretchyHeaderTitleStyle(),
-        parallaxIntensity: CGFloat = 0.5,
-        pinsToTop: Bool = true,
+        parallaxIntensity: CGFloat = StretchyHeaderDefaults.parallaxIntensity,
+        pinsToTop: Bool = StretchyHeaderDefaults.pinsToTop,
         @ViewBuilder background: () -> Background
     ) {
         self.init(parallaxIntensity: parallaxIntensity, pinsToTop: pinsToTop, background: background) { scrollOffset in
