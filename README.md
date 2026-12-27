@@ -66,7 +66,7 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 ## Behavior
 
 - **Your own `ScrollView`:** add `.ignoresSafeArea(edges: .top)` to it, or `StretchyHeader` starts below the status bar.
-- **Reduce Motion:** when this iPhone setting is on, only the stretch stays, since it follows the user's finger.
+- **Reduce Motion:** when this iPhone setting is on, only the stretch and the title's fade stay, since they follow the user's finger.
 
 ## Accessibility
 
