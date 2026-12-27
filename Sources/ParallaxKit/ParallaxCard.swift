@@ -27,6 +27,8 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
                 .shadow(color: style.shadow.color, radius: style.shadow.radius, x: style.shadow.x, y: style.shadow.y)
         }
         .frame(width: cardWidth, height: containerSize.height)
+        // Without this, VoiceOver reads the first text of every card, then the second text of every card.
+        .accessibilityElement(children: .contain)
         .scrollTransition(.interactive, axis: .horizontal) { [unfocusedCardScale = style.unfocusedCardScale] view, phase in
             view.scaleEffect(phase.isIdentity ? 1 : unfocusedCardScale)
         }
