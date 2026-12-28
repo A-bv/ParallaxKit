@@ -23,7 +23,7 @@ public struct ParallaxCarousel<Item: Identifiable, Background: View, Overlay: Vi
     public var body: some View {
         GeometryReader { geometry in
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: style.cardSpacing) {
+                LazyHStack(spacing: style.cardSpacing) {
                     ForEach(items) { item in
                         ParallaxCard(containerSize: geometry.size, style: style.adapted(reducesMotion: reducesMotion)) {
                             background(item)

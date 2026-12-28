@@ -52,6 +52,28 @@ final class ParallaxCarouselLayoutTests: XCTestCase {
         XCTAssertEqual(recorder.frame(of: "carousel").height, 320, accuracy: 0.5)
     }
 
+    // MARK: Card creation
+
+    func testCardsAreCreatedOnlyWhenTheyComeNearTheScreen() {
+        let recorder = FrameRecorder()
+        let hosted = HostedView(
+            ParallaxCarousel((0..<100).map(Item.init)) { item in
+                Color.orange.recordFrame("picture \(item.id)", in: recorder)
+            } overlay: { item in
+                Color.clear.recordFrame("card \(item.id)", in: recorder)
+            }
+            .frame(height: 260)
+        )
+
+        XCTAssertEqual(recorder.frame(of: "card 0"), CGRect(x: 30, y: recorder.frame(of: "card 0").minY, width: 305, height: 230))
+        XCTAssertTrue(recorder.frame(of: "card 50").isNull)
+
+        hosted.swipe(by: 50 * 310)
+
+        XCTAssertEqual(recorder.frame(of: "card 50").minX, 30, accuracy: 0.5)
+        XCTAssertEqual(recorder.frame(of: "card 50").height, 230, accuracy: 0.5)
+    }
+
     // MARK: Reduce Motion
 
     /// How far the center of the first card's picture is from the center of its card, halfway through a swipe.
