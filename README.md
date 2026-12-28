@@ -93,6 +93,8 @@ The code has two parts, and each works without the other:
 
 Every effect is worked out from the scroll position, so your app has no state to keep.
 
+By default, no gap shows around a moving picture. On a card, the picture is wider than the card on both sides. In the header, it grows by the distance the user pulls.
+
 ## Tests
 
 ```sh
