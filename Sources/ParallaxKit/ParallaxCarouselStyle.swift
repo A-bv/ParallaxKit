@@ -1,7 +1,7 @@
 import SwiftUI
 
-public struct ParallaxCarouselStyle {
-    public struct Shadow {
+public struct ParallaxCarouselStyle: Sendable {
+    public struct Shadow: Sendable {
         public var color: Color
         public var radius: CGFloat
         public var x: CGFloat

@@ -1,6 +1,6 @@
 import SwiftUI
 
-public struct StretchyHeaderTitleStyle {
+public struct StretchyHeaderTitleStyle: Sendable {
     public var titleFont: Font
     public var subtitleFont: Font
     public var color: Color
