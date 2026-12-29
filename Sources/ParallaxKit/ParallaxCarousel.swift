@@ -67,6 +67,7 @@ private struct PreviewCard: Identifiable {
     } overlay: { card in
         Text("Card \(card.id + 1)")
             .font(.headline)
+            .accessibilityRespondsToUserInteraction()
             .foregroundStyle(.white)
             .padding()
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)

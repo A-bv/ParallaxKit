@@ -48,6 +48,8 @@ private struct DemoCardCaption: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(destination.name)
                 .font(.headline)
+                // Lets a keyboard stop on a card without a button, and so scroll to it.
+                .accessibilityRespondsToUserInteraction()
             Text(destination.region)
                 .font(.subheadline)
                 .opacity(0.85)
