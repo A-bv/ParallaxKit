@@ -22,6 +22,8 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
                 .frame(width: cardWidth + 2 * style.parallaxDistance, height: cardHeight)
                 .offset(x: parallaxShift(leadingX: leadingX(of: geometry.frame(in: .scrollView(axis: .horizontal)))))
                 .frame(width: cardWidth, height: cardHeight)
+                // Clipping hides the sides of the picture but still lets them take the taps meant for a neighboring card.
+                .contentShape(Rectangle())
                 .overlay {
                     overlay()
                 }
