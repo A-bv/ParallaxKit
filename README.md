@@ -71,6 +71,8 @@ StretchyHeaderScrollView(
 }
 ```
 
+There are more options, e.g. a footer, the color of the card or the strength of the parallax: see [`StretchyHeaderScrollView`](Sources/ParallaxKit/StretchyHeaderScrollView.swift) and [`ParallaxCarouselStyle`](Sources/ParallaxKit/ParallaxCarouselStyle.swift).
+
 A larger `overlap` needs a larger bottom padding in the title style, so the card does not cover the title.
 
 ## Behavior
