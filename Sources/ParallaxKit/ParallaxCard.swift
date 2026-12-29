@@ -9,7 +9,7 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
     @Environment(\.layoutDirection) private var layoutDirection
 
     var cardWidth: CGFloat {
-        max(0, containerSize.width - style.cardWidthInset)
+        max(0, min(containerSize.width - style.cardWidthInset, style.maxCardWidth ?? .infinity))
     }
 
     var cardHeight: CGFloat {

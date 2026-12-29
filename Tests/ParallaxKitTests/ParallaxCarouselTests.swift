@@ -28,6 +28,13 @@ final class ParallaxCarouselTests: XCTestCase {
         XCTAssertEqual(card().cardWidth, 305)
     }
 
+    func testCardIsNeverWiderThanItsMaximumWidth() {
+        let style = ParallaxCarouselStyle(maxCardWidth: 312)
+
+        XCTAssertEqual(card(in: CGSize(width: 750, height: 260), style: style).cardWidth, 312)
+        XCTAssertEqual(card(in: CGSize(width: 390, height: 260), style: style).cardWidth, 305)
+    }
+
     func testCardLeavesRoomForItsShadowBelow() {
         XCTAssertEqual(card().cardHeight, 230)
     }
@@ -83,6 +90,7 @@ final class ParallaxCarouselTests: XCTestCase {
         XCTAssertEqual(style.cardSpacing, 5)
         XCTAssertEqual(style.horizontalPadding, 30)
         XCTAssertEqual(style.cardWidthInset, 85)
+        XCTAssertNil(style.maxCardWidth)
         XCTAssertEqual(style.cornerRadius, 15)
         XCTAssertEqual(style.parallaxDistance, 100)
         XCTAssertEqual(style.unfocusedCardScale, 0.95)

@@ -69,6 +69,40 @@ final class ParallaxCarouselLayoutTests: XCTestCase {
         XCTAssertFalse(recorder.frame(of: "card 9").isNull)
     }
 
+    // MARK: Maximum card width
+
+    /// In a carousel wider than its cards, how far the first picture is from the center of its card, at rest
+    /// and after a swipe of half a card.
+    private func assertPicturesFollowNarrowCards(_ layoutDirection: LayoutDirection, swipe: CGFloat, expectedShift: CGFloat) {
+        let recorder = FrameRecorder()
+        let hosted = HostedView(
+            ParallaxCarousel(items, style: ParallaxCarouselStyle(maxCardWidth: 200)) { item in
+                Color.orange.recordFrame("picture \(item.id)", in: recorder)
+            } overlay: { item in
+                Color.clear.recordFrame("card \(item.id)", in: recorder)
+            }
+            .frame(height: 260)
+            .environment(\.layoutDirection, layoutDirection)
+        )
+        let restingCard = recorder.frame(of: "card 0")
+
+        XCTAssertEqual(restingCard.width, 200, accuracy: 0.5)
+        XCTAssertEqual(recorder.frame(of: "picture 0").midX, restingCard.midX, accuracy: 0.5)
+
+        hosted.swipe(by: swipe)
+
+        XCTAssertEqual(recorder.frame(of: "card 0").midX - restingCard.midX, -swipe, accuracy: 3)
+        XCTAssertEqual(recorder.frame(of: "picture 0").midX - recorder.frame(of: "card 0").midX, expectedShift, accuracy: 3)
+    }
+
+    func testPicturesFollowNarrowCards() {
+        assertPicturesFollowNarrowCards(.leftToRight, swipe: 102.5, expectedShift: 50)
+    }
+
+    func testPicturesFollowNarrowCardsInARightToLeftLanguage() {
+        assertPicturesFollowNarrowCards(.rightToLeft, swipe: -102.5, expectedShift: -50)
+    }
+
     // MARK: Right-to-left languages
 
     func testPictureIsCenteredInItsCardAtRestInARightToLeftLanguage() {

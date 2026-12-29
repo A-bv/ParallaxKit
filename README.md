@@ -62,6 +62,7 @@ StretchyHeaderScrollView(
     Image("alps").resizable().scaledToFill()
 } content: {
     ParallaxCarousel(trips, style: ParallaxCarouselStyle(
+        maxCardWidth: 350,      // so cards don't stretch on a wide screen, default no limit
         cornerRadius: 24,       // default 15
         parallaxDistance: 60    // how far an image shifts, default 100
     )) { trip in

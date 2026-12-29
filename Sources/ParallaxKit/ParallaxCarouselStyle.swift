@@ -25,6 +25,8 @@ public struct ParallaxCarouselStyle: Sendable {
     public var horizontalPadding: CGFloat
     /// How much narrower a card is than the carousel, so the edge of the next card shows.
     public var cardWidthInset: CGFloat
+    /// The widest a card can be, so it doesn't stretch on a wide screen. With `nil`, there is no limit.
+    public var maxCardWidth: CGFloat?
     public var cornerRadius: CGFloat
     /// The furthest a picture moves inside its card during a swipe. With 0, it stays still.
     public var parallaxDistance: CGFloat
@@ -38,6 +40,7 @@ public struct ParallaxCarouselStyle: Sendable {
         cardSpacing: CGFloat = 5,
         horizontalPadding: CGFloat = 30,
         cardWidthInset: CGFloat = 85,
+        maxCardWidth: CGFloat? = nil,
         cornerRadius: CGFloat = 15,
         parallaxDistance: CGFloat = 100,
         unfocusedCardScale: CGFloat = 0.95,
@@ -47,6 +50,7 @@ public struct ParallaxCarouselStyle: Sendable {
         self.cardSpacing = cardSpacing
         self.horizontalPadding = horizontalPadding
         self.cardWidthInset = cardWidthInset
+        self.maxCardWidth = maxCardWidth
         self.cornerRadius = cornerRadius
         self.parallaxDistance = parallaxDistance
         self.unfocusedCardScale = unfocusedCardScale
