@@ -74,6 +74,43 @@ final class ParallaxCarouselLayoutTests: XCTestCase {
         XCTAssertEqual(recorder.frame(of: "card 50").height, 230, accuracy: 0.5)
     }
 
+    // MARK: Right-to-left languages
+
+    func testPictureIsCenteredInItsCardAtRestInARightToLeftLanguage() {
+        let recorder = FrameRecorder()
+        _ = HostedView(
+            ParallaxCarousel(items) { item in
+                Color.orange.recordFrame("picture \(item.id)", in: recorder)
+            } overlay: { item in
+                Color.clear.recordFrame("card \(item.id)", in: recorder)
+            }
+            .frame(height: 260)
+            .environment(\.layoutDirection, .rightToLeft)
+        )
+
+        XCTAssertEqual(recorder.frame(of: "card 0").maxX, 360, accuracy: 0.5)
+        XCTAssertEqual(recorder.frame(of: "picture 0").midX, recorder.frame(of: "card 0").midX, accuracy: 0.5)
+    }
+
+    func testPictureShiftsAgainstTheSwipeInARightToLeftLanguage() {
+        let recorder = FrameRecorder()
+        let hosted = HostedView(
+            ParallaxCarousel(items) { item in
+                Color.orange.recordFrame("picture \(item.id)", in: recorder)
+            } overlay: { item in
+                Color.clear.recordFrame("card \(item.id)", in: recorder)
+            }
+            .frame(height: 260)
+            .environment(\.layoutDirection, .rightToLeft)
+        )
+        let restingCard = recorder.frame(of: "card 0")
+
+        hosted.swipe(by: -155)
+
+        XCTAssertEqual(recorder.frame(of: "card 0").midX - restingCard.midX, 155, accuracy: 3)
+        XCTAssertEqual(recorder.frame(of: "picture 0").midX - recorder.frame(of: "card 0").midX, -50, accuracy: 3)
+    }
+
     // MARK: Reduce Motion
 
     /// How far the center of the first card's picture is from the center of its card, halfway through a swipe.

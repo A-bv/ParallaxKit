@@ -6,6 +6,8 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
     @ViewBuilder let background: () -> Background
     @ViewBuilder let overlay: () -> Overlay
 
+    @Environment(\.layoutDirection) private var layoutDirection
+
     var cardWidth: CGFloat {
         max(0, containerSize.width - style.cardWidthInset)
     }
@@ -18,7 +20,7 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
         GeometryReader { geometry in
             background()
                 .frame(width: cardWidth + 2 * style.parallaxDistance, height: cardHeight)
-                .offset(x: parallaxShift(minX: geometry.frame(in: .scrollView(axis: .horizontal)).minX))
+                .offset(x: parallaxShift(leadingX: leadingX(of: geometry.frame(in: .scrollView(axis: .horizontal)))))
                 .frame(width: cardWidth, height: cardHeight)
                 .overlay {
                     overlay()
@@ -34,11 +36,17 @@ struct ParallaxCard<Background: View, Overlay: View>: View {
         }
     }
 
-    func parallaxShift(minX: CGFloat) -> CGFloat {
+    /// The distance from the side where reading starts. SwiftUI mirrors offsets in a right-to-left language,
+    /// so the shift has to be worked out from that side too.
+    private func leadingX(of frame: CGRect) -> CGFloat {
+        layoutDirection == .rightToLeft ? containerSize.width - frame.maxX : frame.minX
+    }
+
+    func parallaxShift(leadingX: CGFloat) -> CGFloat {
         let cardStep = cardWidth + style.cardSpacing
         guard cardStep > 0 else { return 0 }
 
-        let distanceFromRest = minX - style.horizontalPadding
+        let distanceFromRest = leadingX - style.horizontalPadding
         let progress = distanceFromRest / cardStep
         return -min(max(progress, -1), 1) * style.parallaxDistance
     }

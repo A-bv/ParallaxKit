@@ -42,37 +42,37 @@ final class ParallaxCarouselTests: XCTestCase {
     // MARK: Image shift
 
     func testImageIsCenteredWhenTheCardIsAtRest() {
-        XCTAssertEqual(card().parallaxShift(minX: 30), 0)
+        XCTAssertEqual(card().parallaxShift(leadingX: 30), 0)
     }
 
     func testImageShiftsAgainstTheSwipeForTheNextCard() {
-        XCTAssertEqual(card().parallaxShift(minX: 30 + step()), -100)
+        XCTAssertEqual(card().parallaxShift(leadingX: 30 + step()), -100)
     }
 
     func testImageShiftsTheOtherWayForThePreviousCard() {
-        XCTAssertEqual(card().parallaxShift(minX: 30 - step()), 100)
+        XCTAssertEqual(card().parallaxShift(leadingX: 30 - step()), 100)
     }
 
     func testImageShiftGrowsEvenlyDuringTheSwipe() {
-        XCTAssertEqual(card().parallaxShift(minX: 30 + step() / 2), -50, accuracy: 0.0001)
+        XCTAssertEqual(card().parallaxShift(leadingX: 30 + step() / 2), -50, accuracy: 0.0001)
     }
 
     func testImageShiftStopsAtTheParallaxDistance() {
-        XCTAssertEqual(card().parallaxShift(minX: 30 + 3 * step()), -100)
-        XCTAssertEqual(card().parallaxShift(minX: 30 - 3 * step()), 100)
+        XCTAssertEqual(card().parallaxShift(leadingX: 30 + 3 * step()), -100)
+        XCTAssertEqual(card().parallaxShift(leadingX: 30 - 3 * step()), 100)
     }
 
     func testImageDoesNotShiftWhenCardsHaveNoWidth() {
         let style = ParallaxCarouselStyle(cardSpacing: 0)
 
-        XCTAssertEqual(card(in: CGSize(width: 10, height: 10), style: style).parallaxShift(minX: 200), 0)
+        XCTAssertEqual(card(in: CGSize(width: 10, height: 10), style: style).parallaxShift(leadingX: 200), 0)
     }
 
     func testImageShiftFollowsACustomStyle() {
         let style = ParallaxCarouselStyle(cardSpacing: 10, horizontalPadding: 20, cardWidthInset: 90, parallaxDistance: 40)
 
-        XCTAssertEqual(card(style: style).parallaxShift(minX: 20), 0)
-        XCTAssertEqual(card(style: style).parallaxShift(minX: 20 + step(style)), -40)
+        XCTAssertEqual(card(style: style).parallaxShift(leadingX: 20), 0)
+        XCTAssertEqual(card(style: style).parallaxShift(leadingX: 20 + step(style)), -40)
     }
 
     // MARK: Style
@@ -108,7 +108,7 @@ final class ParallaxCarouselTests: XCTestCase {
     func testReduceMotionStopsTheImageShiftAndTheCardScale() {
         let style = ParallaxCarouselStyle(cornerRadius: 24).adapted(reducesMotion: true)
 
-        XCTAssertEqual(card(style: style).parallaxShift(minX: 30 + step()), 0)
+        XCTAssertEqual(card(style: style).parallaxShift(leadingX: 30 + step()), 0)
         XCTAssertEqual(style.unfocusedCardScale, 1)
         XCTAssertEqual(style.cornerRadius, 24)
     }
