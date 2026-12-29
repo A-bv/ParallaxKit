@@ -1,8 +1,6 @@
 import SwiftUI
 
 /// Cards that snap into place, each with a picture that shifts as the user swipes.
-///
-/// Cards are created as they come near the screen.
 public struct ParallaxCarousel<Item: Identifiable, Background: View, Overlay: View>: View {
     private let items: [Item]
     private let style: ParallaxCarouselStyle
@@ -26,7 +24,8 @@ public struct ParallaxCarousel<Item: Identifiable, Background: View, Overlay: Vi
     public var body: some View {
         GeometryReader { geometry in
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: style.cardSpacing) {
+                // Not lazy: a keyboard can only move to cards that exist, so it would miss a button after cards without one.
+                HStack(spacing: style.cardSpacing) {
                     ForEach(items) { item in
                         ParallaxCard(containerSize: geometry.size, style: style.adapted(reducesMotion: reducesMotion)) {
                             background(item)

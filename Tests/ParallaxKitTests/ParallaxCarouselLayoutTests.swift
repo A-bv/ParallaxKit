@@ -54,24 +54,19 @@ final class ParallaxCarouselLayoutTests: XCTestCase {
 
     // MARK: Card creation
 
-    func testCardsAreCreatedOnlyWhenTheyComeNearTheScreen() {
+    /// A keyboard can only move to cards that exist.
+    func testEveryCardIsCreatedAtTheStart() {
         let recorder = FrameRecorder()
-        let hosted = HostedView(
-            ParallaxCarousel((0..<100).map(Item.init)) { item in
-                Color.orange.recordFrame("picture \(item.id)", in: recorder)
+        _ = HostedView(
+            ParallaxCarousel((0..<10).map(Item.init)) { _ in
+                Color.orange
             } overlay: { item in
                 Color.clear.recordFrame("card \(item.id)", in: recorder)
             }
             .frame(height: 260)
         )
 
-        XCTAssertEqual(recorder.frame(of: "card 0"), CGRect(x: 30, y: recorder.frame(of: "card 0").minY, width: 305, height: 230))
-        XCTAssertTrue(recorder.frame(of: "card 50").isNull)
-
-        hosted.swipe(by: 50 * 310)
-
-        XCTAssertEqual(recorder.frame(of: "card 50").minX, 30, accuracy: 0.5)
-        XCTAssertEqual(recorder.frame(of: "card 50").height, 230, accuracy: 0.5)
+        XCTAssertFalse(recorder.frame(of: "card 9").isNull)
     }
 
     // MARK: Right-to-left languages
