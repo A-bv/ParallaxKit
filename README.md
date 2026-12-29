@@ -79,6 +79,7 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 
 - **Your own `ScrollView`:** add `.ignoresSafeArea(edges: .top)` to it, or `StretchyHeader` starts below the status bar.
 - **Reduce Motion:** when this iPhone setting is on, only the stretch and the title's fade stay, since they follow the user's finger.
+- **Keyboard:** the carousel only scrolls to a card that the keyboard can stop on. Give each card a button, or add `.accessibilityRespondsToUserInteraction()` to its text.
 
 ## Accessibility
 
