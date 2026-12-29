@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// A title and subtitle that fade as the page scrolls. VoiceOver reads the title as a heading.
 public struct StretchyHeaderTitle: View {
     private let title: String
     private let subtitle: String

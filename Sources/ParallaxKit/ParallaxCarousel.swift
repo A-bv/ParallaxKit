@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// Cards that snap into place, each with a picture that shifts as the user swipes.
+///
+/// Cards are created as they come near the screen.
 public struct ParallaxCarousel<Item: Identifiable, Background: View, Overlay: View>: View {
     private let items: [Item]
     private let style: ParallaxCarouselStyle

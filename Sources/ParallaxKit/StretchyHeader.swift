@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// A header picture that stretches when the user pulls down, for your own vertical `ScrollView`.
 public struct StretchyHeader<Background: View, Overlay: View>: View {
     private let parallaxIntensity: CGFloat
     private let pinsToTop: Bool
@@ -8,6 +9,10 @@ public struct StretchyHeader<Background: View, Overlay: View>: View {
 
     @Environment(\.accessibilityReduceMotion) private var reducesMotion
 
+    /// - Parameters:
+    ///   - parallaxIntensity: How much the picture lags behind the page. With 0 it moves with the page, with 1 it stays still.
+    ///   - pinsToTop: Whether the picture stays at the top when the user pulls down, so no gap opens above it.
+    ///   - overlay: What shows over the picture. It receives how far the page has moved: positive when pulled down, negative when scrolled up.
     public init(
         parallaxIntensity: CGFloat = StretchyHeaderDefaults.parallaxIntensity,
         pinsToTop: Bool = StretchyHeaderDefaults.pinsToTop,

@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// A page with a header picture that stretches when the user pulls down, and a rounded card of content that slides over it.
 public struct StretchyHeaderScrollView<Background: View, HeaderOverlay: View, Content: View, Footer: View>: View {
     private let headerHeight: CGFloat
     private let overlap: CGFloat
@@ -18,6 +19,13 @@ public struct StretchyHeaderScrollView<Background: View, HeaderOverlay: View, Co
     /// The built-in title, when there is one. The header grows to fit it instead of cutting it.
     private var builtInTitle: StretchyHeaderTitle?
 
+    /// - Parameters:
+    ///   - overlap: How much of the bottom of the header the card covers.
+    ///   - contentTopPadding: The space between the top of the card and the content.
+    ///   - parallaxIntensity: How much the picture lags behind the page. With 0 it moves with the page, with 1 it stays still.
+    ///   - pinsToTop: Whether the picture stays at the top when the user pulls down, so no gap opens above it.
+    ///   - headerOverlay: What shows over the picture. It receives how far the page has moved: positive when pulled down, negative when scrolled up.
+    ///   - footer: What comes after the card, outside it.
     public init(
         headerHeight: CGFloat = StretchyHeaderDefaults.headerHeight,
         overlap: CGFloat = StretchyHeaderDefaults.overlap,

@@ -1,6 +1,8 @@
 import SwiftUI
 
+/// The sizes, shadow and movement of the cards in a `ParallaxCarousel`.
 public struct ParallaxCarouselStyle: Sendable {
+    /// The shadow under each card.
     public struct Shadow: Sendable {
         public var color: Color
         public var radius: CGFloat
@@ -19,12 +21,17 @@ public struct ParallaxCarouselStyle: Sendable {
     static let defaultCarouselHeight: CGFloat = 260
 
     public var cardSpacing: CGFloat
+    /// The space before the first card and after the last one.
     public var horizontalPadding: CGFloat
+    /// How much narrower a card is than the carousel, so the edge of the next card shows.
     public var cardWidthInset: CGFloat
     public var cornerRadius: CGFloat
+    /// The furthest a picture moves inside its card during a swipe. With 0, it stays still.
     public var parallaxDistance: CGFloat
+    /// The scale of a card that is partly off screen. With 1, every card keeps its full size.
     public var unfocusedCardScale: CGFloat
     public var shadow: Shadow
+    /// The height left free under the cards, so their shadow is not cut.
     public var shadowSpace: CGFloat
 
     public init(
