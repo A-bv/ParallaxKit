@@ -84,7 +84,7 @@ A larger `overlap` needs a larger bottom padding in the title style, so the card
 
 ## Accessibility
 
-**Grade: 3/3.** Every WCAG 2.1 AA criterion met, self-assessed on December 29, 2026.
+Meets every [WCAG 2.1 AA](https://www.w3.org/WAI/WCAG21/quickref/) criterion, self-assessed on December 29, 2026.
 
 ## Architecture
 
